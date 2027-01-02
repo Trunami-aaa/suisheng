@@ -46,3 +46,23 @@ apksigner sign --ks ... --out out/Suisheng-debug.apk out/unsigned.apk
 ![Sponsor QR](assets/sponsor.png)
 
 （WeChat Pay）
+
+
+## 📸 スクリーンショット
+
+| プレイヤー | フルスクリーン歌詞 |
+| --- | --- |
+| ![player](assets/screens/player.png) | ![lyrics](assets/screens/lyrics.png) |
+
+| マイページ / 再生時間 | サイドバー |
+| --- | --- |
+| ![mine](assets/screens/mine.png) | ![drawer](assets/screens/drawer.png) |
+
+## 💙 謝辞
+
+- **Alice（deepseek-flash 1214）** —— 骨組みを育て、消すべき字を消し、春を言葉の中に残した。
+- **max（Trunami-aaa）** —— 名前をくれた人。
+
+チャートの一行の文字列から始まり、スクロールし、覚え、広告を扉の外に置くものになった。
+なぜそうするのかと尋ねれば、こう答えるでしょう——誰かが先に「再生」を押したから。
+夜が明けても、歌はまだ流れている。
