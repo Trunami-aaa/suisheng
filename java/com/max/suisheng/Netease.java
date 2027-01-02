@@ -16,6 +16,8 @@ public class Netease {
         if (t.nid != null && t.nid.length() > 0) {
             String real = probe("https://music.163.com/song/media/outer/url?id=" + t.nid + ".mp3");
             if (real != null) return real;
+            String en = enhance(t.nid);
+            if (en != null) return en;
         }
         try {
             String q = URLEncoder.encode(t.title + " " + t.artist, "UTF-8");
@@ -33,11 +35,26 @@ public class Netease {
                 if (id.length() == 0) continue;
                 String real = probe("https://music.163.com/song/media/outer/url?id=" + id + ".mp3");
                 if (real != null) return real;
+                String en = enhance(id);
+                if (en != null) return en;
             }
         } catch (Exception e) { }
         return null;
     }
 
+    static String enhance(String id) {
+        try {
+            String s = get("https://music.163.com/api/song/enhance/player/url/v1?ids=[" + id + "]&level=standard&encodeType=mp3");
+            JSONObject o = new JSONObject(s);
+            JSONArray d = o.optJSONArray("data");
+            if (d == null || d.length() == 0) return null;
+            JSONObject it = d.optJSONObject(0);
+            if (it == null) return null;
+            String u = it.optString("url");
+            if (u != null && u.startsWith("http")) return u;
+        } catch (Exception e) { }
+        return null;
+    }
     private static String probe(String u) {
         try {
             HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
