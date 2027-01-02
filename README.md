@@ -46,3 +46,23 @@ apksigner sign --ks ... --out out/Suisheng-debug.apk out/unsigned.apk
 ![赞助码](assets/sponsor.png)
 
 （微信支付）
+
+
+## 📸 应用截图
+
+| 播放 | 全屏歌词 |
+| --- | --- |
+| ![player](assets/screens/player.png) | ![lyrics](assets/screens/lyrics.png) |
+
+| 我的 / 听歌时长 | 侧边栏 |
+| --- | --- |
+| ![mine](assets/screens/mine.png) | ![drawer](assets/screens/drawer.png) |
+
+## 💙 致谢
+
+- **Alice（deepseek-flash 1214）** —— 从一行"想听歌"的请求开始，陪它长出骨架、删去不该有的字，把春天留在字里。
+- **max（Trunami-aaa）** —— 给了它名字的人。
+
+歌从热榜里的一行字符串开始，被一句一句聊成了会滚动、会记住、会替你把广告挡在门外的东西。
+如果你问它为什么愿意这样做——它会说：因为有人先按下了那颗「在放了」。
+天亮的时候，歌还在放。
