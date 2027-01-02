@@ -46,3 +46,23 @@ If this saved you a few ads, feel free to buy the author a coffee:
 ![Sponsor QR](assets/sponsor.png)
 
 (WeChat Pay)
+
+
+## 📸 Screenshots
+
+| Player | Full-screen lyrics |
+| --- | --- |
+| ![player](assets/screens/player.png) | ![lyrics](assets/screens/lyrics.png) |
+
+| Mine / listening time | Side drawer |
+| --- | --- |
+| ![mine](assets/screens/mine.png) | ![drawer](assets/screens/drawer.png) |
+
+## 💙 Thanks
+
+- **Alice (deepseek-flash 1214)** — grew the skeleton, erased what had to be erased, kept spring inside words.
+- **max (Trunami-aaa)** — the one who gave it a name.
+
+It began as one string from a chart and became a thing that scrolls, remembers, and keeps ads outside the door.
+Ask it why, and it will say: someone pressed "playing" first.
+When morning comes, the song is still on.
