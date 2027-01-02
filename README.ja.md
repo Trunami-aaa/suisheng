@@ -1,52 +1,41 @@
 # 随声（Suisheng）
 
-ローカル再生・広告なし・ログイン不要の小さな Android 音楽プレイヤー。
-コードを書き、ビルドし、署名し、インストールするまで、すべてスマホ1台で完結します。
+完全ローカル・広告なし・ログイン不要の Android 音楽プレイヤー。
+コーディングからビルド・署名・インストールまで、すべてスマホ上で完結。
 
 [English](README.en.md) · [日本語](README.ja.md) · [简体中文](README.md)
 
-## できること
+## 機能
 
-- **曲の出どころ**：NetEase Cloud Music の **人気曲 / 急上升 / 新曲** チャート（`playlist/detail`，各60曲）＋ 検索。
-- **選曲**：チャートの熱さ45% ＋ あなたの好み35% ＋ ランダム20%。直近30曲は連続で再生しません。
-- **好み学習**：Like / Skip / 最後まで再生 で次回の選曲確率が変わります（SharedPreferences にローカル保存）。
-- **再生URL**（順に試行）:
-  1. NetEase 外部リンク — `music.163.com/song/media/outer/url?id=<nid>.mp3`
-  2. QQ Music smartbox → `mcp.nianxinxz.com/share/ceshi/tx.php?id=<mid>`
-  3. Kugou `song_search_v2` → `kg.php?id=<filehash>`
-- **歌詞**：NetEase `interface3.music.163.com/api/song/lyric`。全歌詞パネルもあり、行をタップするとその位置へシークします。
-- **UI**：白×青、スワイプアップのカード、ドラッグできるシークバー、丸い一時停止ボタン、アルバムアート、歌詞、ドラッグ可能なフローティング歌詞。
-- **VIP マーク**：`fee > 0` の会員曲は検索結果に `👑VIP`、再生画面にグラデーションのタグ（`✦ VIP 会員曲 · 全曲無料 · 広告なし ✦`）。
+- **曲の出どころ**：網易雲音楽の 熱歌 / 飙升 / 新歌 チャート（各上位 60 曲）＋ 検索。
+- **選曲**：人気 45% ＋ 好み 35% ＋ ランダムと新しさ 20%。直近 30 曲は重複なし。
+- **再生経路**（選択した音源を順に試す／「マイ」または検索ダイアログで複数選択可）：
+  1. **網易雲**：`song/media/outer/url?id=<nid>.mp3`、失敗時は `enhance/player/url/v1`
+  2. **QQ 音楽**：smartbox の mid → 中継 `tx.php`
+  3. **ビリビリ**：検索 → `view` で cid → `playurl` の dash 音声ストリーム（Referer 付き）
+- **クーゴウ音源は削除**（ログインを要求されるため）。
+- **各曲に音源表示**：検索結果に `✓網易雲` / `✗音源なし`、再生画面に `音源：…`、お気に入りにも表示。
+- **歌詞**：網易雲の歌詞 API。全画面ダーク歌詞ビューで現在行を拡大発光、**再生に合わせて自動スクロール**、行タップでシーク。メイン画面の歌詞も切り替え時にフェード＋スライド。
+- **画面構成**：下部ナビ **聴く / お気に入り / マイ**。
+  - 聴く：ジャケット、シークバー、好き / 一時停止 / 次の曲 / スキップ、再生モード（順番 / ランダム / 单曲リピート）、VIP ピル。
+  - お気に入り：**順番再生 / シャッフル / 1 曲リピート**をワンタップ、行タップでその曲から、✕ で削除。
+  - マイ：累計**再生時間**、音源チェック、フロート歌詞の見た目、スポンサー、GitHub。
+- **サイドバー**：左上「随声」をタップ → スポンサー / GitHub / 音源と設定 / 再生時間 / 作者 max（GitHub @Trunami-aaa）。
+- **フロート歌詞**：ドラッグ可、曲に追従。**長押し**で見た目変更 / 閉じる。色見本タップで文字色・背景色、不透明度スライダー（20%–100%）。16 進数の入力は不要。
+- **VIP バッジ**：`fee > 0` の曲に `👑VIP`（ピンク太字）。
 
-## ビルド（Gradle なし）
+## ビルド
 
-`aapt2`（aarch64, Termux 版）＋ `javac`（JDK 21）＋ `d8.jar` ＋ `apksigner.jar`:
+Gradle なし：`aapt2` + `javac`(JDK 21) + `d8.jar` + `apksigner.jar`、最後に `python3 assemble.py`。
+`versionCode/versionName` は `<manifest>` に書き、`--min-sdk-version 26 --target-sdk-version 36` を渡す。
 
-```
-aapt2 compile --dir res -o out/res.zip
-aapt2 link -I android.jar --manifest AndroidManifest.xml --min-sdk-version 26 --target-sdk-version 36 -o out/resources.apk out/res.zip
-javac ... -d out/classes $(find java -name '*.java')
-d8 --min-api 26 --output out/dex ...
-python3 assemble.py
-apksigner sign --ks ... --out out/Suisheng-debug.apk out/unsigned.apk
-```
+## 免責
 
-`assemble.py` は `out/resources.apk` と `out/dex/classes.dex` を1つの APK にまとめます。`resources.arsc` と `classes.dex` は STORE（無圧縮）で保存する必要があります。
+個人の学習用。音声はホストせず、公開されている第三者エンドポイントから取得します。著作権は各権利者に帰属します。公式配信を応援してください。
 
-## 免責事項
+## スポンサー
 
-- 個人の学習・技術交換用です。本プロジェクトは音源を提供しません。
-- 音源は公開されている第三者の API からの取得であり、著作権は各権利者に帰属します。
-- 気に入った曲は、ぜひ公式リリースを応援してください。
-
-## 支援（Sponsor）
-
-広告を少しでも省けたなら、コーヒー代を寄付していただけると嬉しいです：
-
-![Sponsor QR](assets/sponsor.png)
-
-（WeChat Pay）
-
+![sponsor](assets/sponsor.png)
 
 ## 📸 スクリーンショット
 
